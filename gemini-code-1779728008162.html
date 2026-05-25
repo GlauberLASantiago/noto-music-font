@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GL Noto Music Map</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cor-fundo: #BCDFB9;
+            --cor-destaque: #C87F8B;
+            --cor-texto: #2c3e50;
+            --cor-card: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1, h2, h3 {
+            color: var(--cor-destaque);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Seção de Instruções */
+        .instrucoes {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--cor-destaque);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 3rem;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #ccc;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Grid do Mapa de Caracteres */
+        .grid-caracteres {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .card-caractere {
+            background: var(--cor-card);
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .card-caractere:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-color: var(--cor-destaque);
+        }
+
+        .gl-simbolo-musical {
+            font-family: 'Noto Music', sans-serif;
+            font-size: 3rem;
+            color: var(--cor-texto);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .codigo-hex {
+            font-size: 0.8rem;
+            color: #666;
+            background: #eee;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            user-select: all; /* Facilita a cópia do código */
+        }
+
+        /* Toast Notification de Cópia */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--cor-destaque);
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>GL Noto Music Map</h1>
+            <p>Mapa interativo de caracteres e guia de implementação da fonte Noto Music.</p>
+        </header>
+
+        <section class="instrucoes">
+            <h2>Instruções de Uso no HTML/CSS</h2>
+            <p>Siga os 3 passos abaixo para garantir que os caracteres carreguem em qualquer site.</p>
+            
+            <h3>1. Importe no <code>&lt;head&gt;</code></h3>
+<pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap" rel="stylesheet"&gt;</code></pre>
+
+            <h3>2. Crie a classe no seu CSS</h3>
+<pre><code>.gl-simbolo-musical {
+    font-family: 'Noto Music', sans-serif;
+    font-size: 1.5em; /* Ajuste conforme a necessidade do seu app */
+    vertical-align: middle;
+}</code></pre>
+
+            <h3>3. Use no HTML usando a entidade HEX (Clique nos cards abaixo para copiar)</h3>
+<pre><code>&lt;span class="gl-simbolo-musical"&gt;&amp;#x1D11E;&lt;/span&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>Mapa de Caracteres (Bloco Unicode U+1D100 a U+1D1FF)</h2>
+            <p>Clique em qualquer card para copiar o código HTML (Entidade Hexadecimal) do símbolo.</p>
+            <div id="grid-caracteres" class="grid-caracteres">
+                </div>
+        </section>
+    </div>
+
+    <div id="toast">Código copiado!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('grid-caracteres');
+            const toast = document.getElementById('toast');
+            
+            // Bloco Unicode Musical Symbols: de 1D100 até 1D1FF
+            // Convertendo para decimal: 119040 até 119295
+            const inicio = 119040;
+            const fim = 119295;
+
+            for (let i = inicio; i <= fim; i++) {
+                const hex = i.toString(16).toUpperCase();
+                const caractere = String.fromCodePoint(i);
+                const codigoHTML = `&#x${hex};`;
+
+                // Cria o card
+                const card = document.createElement('div');
+                card.className = 'card-caractere';
+                card.title = `Copiar ${codigoHTML}`;
+                
+                // Adiciona o glifo e o código
+                card.innerHTML = `
+                    <div class="gl-simbolo-musical">${caractere}</div>
+                    <div class="codigo-hex">${codigoHTML}</div>
+                `;
+
+                // Evento de clique para copiar para a área de transferência
+                card.addEventListener('click', () => {
+                    navigator.clipboard.writeText(codigoHTML).then(() => {
+                        mostrarToast(`Copiado: ${codigoHTML}`);
+                    }).catch(err => {
+                        console.error('Erro ao copiar', err);
+                    });
+                });
+
+                grid.appendChild(card);
+            }
+
+            function mostrarToast(mensagem) {
+                toast.textContent = mensagem;
+                toast.className = "show";
+                setTimeout(() => { 
+                    toast.className = toast.className.replace("show", ""); 
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
